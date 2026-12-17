@@ -111,9 +111,10 @@ int main()
                    bool invalid;
                    do
                     {
+                        // Reset flag each attempt so a previous error doesn't trap the loop
                         invalid=false;
                         cin >> seat_id;
-                       
+// Guard length first so seat_id[1] never reads past the end on 1-char input
                         if(seat_id.size()<2)
                         {
                         invalid = true;
@@ -122,6 +123,7 @@ int main()
                         }
                             else
                             {
+// Convert 'A'-'E' to 0-4 and char digit '0'-'9' to int 0-9 using ASCII offsets
                                 row_id = toupper(seat_id[0]) - 'A'; 
                                 column = seat_id[1]-48;
 
@@ -131,7 +133,7 @@ int main()
                                 cout<< "please choose a valid seat on the grid.";
                                 cout<< "\nseat: ";
                                 }
-    
+// Only check seat state after row_id and column are proven in-bounds (0-4, 0-9)
                                 else if(seats[row_id][column] == "[x] ")
                                 {
                                 invalid = true;
@@ -147,6 +149,7 @@ int main()
                             }
                    }
                    while(invalid);
+                   
                    seats[row_id][column] = "[Y] ";
                    
                    // Reprint saved 2D grid without calling rand() again so "[X] " and "[Y] " stay put
@@ -165,6 +168,7 @@ int main()
 void billing (int actual_group , int kids_5 , int old , int adults , int&price, string seats[])
 {
     cout << "\n\n        ###your bill###\n\n";
+    // Only print kids/seniors lines when > 0 to keep the receipt clean
     if(adults !=0 && old !=0 || adults != 0 && kids_5 !=0 || kids_5 !=0 && old !=0)
     cout << "total people: "<< actual_group <<endl;
     if(kids_5 != 0)
@@ -185,6 +189,7 @@ void print_arr(string arr[], int size)
         cout << arr[i] << " ";
     }
 }
+// Reprint saved grid instead of re-running rand(), keeping [x] and [Y] in place
 void print_2d_arr (string arr[][10])
 {
     char row_MAP[5]{'A','B','C','D','E'};
@@ -199,6 +204,7 @@ void print_2d_arr (string arr[][10])
             }
             cout << "&  0   1   2   3   4   5   6   7   8   9 \n"  ;
 }
+// Clears cin failbit and discards bad input so non-numbers don't cause an infinite loop
     void cin_guard (int &value)
 {
     while(true)
@@ -206,7 +212,7 @@ void print_2d_arr (string arr[][10])
         if(!(cin >> value))
             {                          
                 cout << "please enter a valid number...\n";
-                cin.clear(); 
+                cin.clear();  
                 cin.ignore(1000, '\n'); 
                 continue;
             }
